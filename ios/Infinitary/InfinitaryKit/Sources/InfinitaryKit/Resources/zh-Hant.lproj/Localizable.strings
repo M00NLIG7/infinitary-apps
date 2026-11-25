@@ -3949,6 +3949,9 @@
 "settingsUsageConnectionHeaders" = "標頭";
 "settingsUsageConnectionHeadersHint" = "保存在機密中，只傳送到這個位址。";
 "settingsUsageConnectionKeep" = "保留連線";
+"settingsUsageConnectionLineRefused" = "船員的用量沒有送達 %1$@，也就是你在設定 → 智慧等級中的回報連線。%1$@ 拒收了上一次傳送：請在那裡檢查連線的位址和標頭。";
+"settingsUsageConnectionLineSecure" = "船員的用量沒有送達 %1$@，也就是你在設定 → 智慧等級中的回報連線。程式無法與 %1$@ 建立安全連線。如果 %1$@ 是你公司自己的，請讓這台電腦信任它，然後結束 Infinitary 並重新開啟。";
+"settingsUsageConnectionLineUnreachable" = "船員的用量沒有送達 %1$@，也就是你在設定 → 智慧等級中的回報連線。上一次傳送連不上 %1$@。";
 "settingsUsageConnectionNone" = "把船員的用量傳送到你指定的監控或追蹤工具，例如 Grafana、Datadog 或 Langfuse。在你新增之前，不會傳送任何內容。";
 "settingsUsageConnectionProblemAddress" = "這個位址無法使用：請寫出完整位址，以 https:// 開頭，不要包含登入資訊、查詢或 #。";
 "settingsUsageConnectionProblemDestination" = "這個位址指向 Infinitary 不會連線的地方。";

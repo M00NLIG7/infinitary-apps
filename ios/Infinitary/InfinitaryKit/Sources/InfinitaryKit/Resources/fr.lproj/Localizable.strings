@@ -3949,6 +3949,9 @@
 "settingsUsageConnectionHeaders" = "En-têtes";
 "settingsUsageConnectionHeadersHint" = "Gardés dans Secrets et envoyés uniquement à cette adresse.";
 "settingsUsageConnectionKeep" = "Garder la connexion";
+"settingsUsageConnectionLineRefused" = "L’utilisation de votre équipage n’arrive pas à %1$@, votre connexion de rapports dans Réglages → Intelligence. %1$@ a refusé le dernier envoi : vérifiez-y l’adresse et les en-têtes de la connexion.";
+"settingsUsageConnectionLineSecure" = "L’utilisation de votre équipage n’arrive pas à %1$@, votre connexion de rapports dans Réglages → Intelligence. L’app n’a pas pu se connecter de façon sécurisée à %1$@. Si %1$@ appartient à votre entreprise, faites en sorte que cet ordinateur lui fasse confiance, puis quittez Infinitary et rouvrez-le.";
+"settingsUsageConnectionLineUnreachable" = "L’utilisation de votre équipage n’arrive pas à %1$@, votre connexion de rapports dans Réglages → Intelligence. Le dernier envoi n’a pas pu joindre %1$@.";
 "settingsUsageConnectionNone" = "Envoyez l’utilisation de votre équipage à un outil de supervision ou de traces de votre choix, comme Grafana, Datadog ou Langfuse. Rien n’est envoyé tant que vous n’en ajoutez pas un.";
 "settingsUsageConnectionProblemAddress" = "Cette adresse ne peut pas être utilisée : écrivez-la en entier, en commençant par https://, sans identifiant, requête ni #.";
 "settingsUsageConnectionProblemDestination" = "Cette adresse mène à un endroit auquel Infinitary ne se connecte pas.";
