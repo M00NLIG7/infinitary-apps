@@ -1,12 +1,16 @@
 ---
 name: formal-verification
-description: Check a rule that must hold in every case against a project's real code - whether a change has such a rule, writing it as one plain sentence, choosing a proof, a spec check, a bounded check or a property test, the break check, and the exact words for the merge card. Read before checking any such rule; then read only the file for the method you use.
+description: Check a rule against real project code, create a reusable project check, maintain its correspondence after code changes, or explain checked event orders. Read before such work; then open only the relevant method and mode files.
 ---
 
 # Formal verification
 
 A check only shows that the code matches the rule you wrote.
 The rule is the part nobody else checks, so it comes from the user's words and the project's documents, and the merge card shows it for the user to read.
+
+## Choose the work
+
+Use an existing project check for affected rules before creating another. Read create.md when asked to create a reusable check, or when retaining one is justified by expected reuse. Read maintain.md when covered code, a guarded state's writers, the tool or the recipe changes, or when asked to inspect synchronization. Read statecharts.md to explain checked orders of events. Ordinary changes maintain affected checks only; a full inventory needs an explicit ask. One-off checks keep the existing evidence-only default.
 
 ## Is there a rule
 
@@ -61,9 +65,9 @@ Answer with the rule, the method, what it covered, what it found and what it lea
 
 ## Tools
 
-Model checkers and provers install into your task's temporary folder only and are never added to a project.
-A property-test library is the one thing a change may add, as a test-only package, and the merge card names it.
-Where the project's own instructions refuse new packages, write a seeded loop over generated inputs by hand instead.
+By default, install model checkers and provers only into the task's temporary folder. A reusable project check retains source, configuration and a pinned setup recipe, not that installation. Add a checker or prover to the project's development checks only when the project's own instructions or the captain's explicit approval authorize that retained dependency and its check placement. Never add it to production dependencies or install it globally. Name acquisition, runtime version, integrity verification, license, resource needs and cleanup. If installation or execution needs consent, ask through the existing host rules; a recipe grants none.
+
+A change may also add a property-test library as a test-only package, and the merge card names it. Reuse an existing project library first. Where the project's own instructions refuse new packages, add none; use a seeded loop over generated inputs for a property test instead. A refusal of checker or prover dependencies leaves disposable execution only where permitted, or a reported blocker; it does not authorize silently changing methods. An explicit approval changes a project refusal only when it specifically covers that exception.
 
 ## The words for the card
 

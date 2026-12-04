@@ -8,5 +8,5 @@ Use one only where a maintained prover reads the project's own language and its 
 - **Assume nothing unproved.** Every assumption the proof relies on is named on the card.
 - **The break check**: break the rule in the code, see the proof fail, and restore it.
 - **A proof that does not finish** within the task, such as one the prover cannot close or one that outgrows its time, falls back to the next method that applies; the report says the proof was tried and why it stopped.
-- **The tool**: install the prover into your task's temporary folder, never into the project's checks unless its own instructions already run it.
+- **The tool**: follow the shared Tools policy in SKILL.md for installation, reusable recipes and admission to project development checks.
 - **The words**: proved for all inputs, naming the prover, only when the proof is complete for every input. A run with a bound, such as loops unrolled to ten steps, says checked up to that bound, unless the prover itself shows the bound covers every input.

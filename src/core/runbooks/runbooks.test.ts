@@ -259,7 +259,8 @@ describe("runbooks over existing prompt and skill doors", () => {
   });
   // Intent: INF-7751's approved plan with the captain's answers - Formal verification starts off, and
   // once on it reaches every code change on a project, every review on a project and the first mate,
-  // never an answer task or a personal workspace, and stages its skill with one file per method.
+  // never an answer task or a personal workspace. The approved reusable-check extension also
+  // requires staging the creation, maintenance and checked-event-order references.
   it("serves Formal verification to code changes, reviews and the first mate only while it is on", async () => {
     const { db, books } = fixture();
     const read = (file: string) =>
@@ -308,9 +309,12 @@ describe("runbooks over existing prompt and skill doors", () => {
     );
     expect(readdirSync(dirname(opened?.filePath ?? "")).sort()).toEqual([
       "SKILL.md",
+      "create.md",
+      "maintain.md",
       "models.md",
       "proofs.md",
       "property-tests.md",
+      "statecharts.md",
     ]);
   });
   // Intent: INF-4445's approved plan with the captain's answers - Pull request comments starts

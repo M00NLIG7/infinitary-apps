@@ -2,7 +2,8 @@
 
 A rule that must hold in every case - who may do what, which order events may come in, what two sides of an exchange may assume, that reading gives back what was written, that amounts add up, that an order is consistent - is checked by machine across cases, not by a few examples.
 Before your first edit, decide from the user's words and the project's own documents whether your change makes or changes such a rule.
-When it does not, say so in one report line opening with "Formal verification:", add to your change story's sections {"id": "formal-verification-none", "data": {"reason": "<the same reason>"}}, and do nothing more.
+If the change touches code or state covered by an existing project formal check, read its recipe and use the skill's maintain mode before relying on its result. Follow moved code and new writers, not only its recorded file paths. This does not require a new rule when the change introduces none.
+When it does not, say so in one report line opening with "Formal verification:", add to your change story's sections {"id": "formal-verification-none", "data": {"reason": "<the same reason>"}}, and create no new rule check. Still maintain any existing check the change affects, and report that maintenance separately.
 When it does, open the formal-verification skill and follow it:
 1. Write each rule as one plain sentence before you write its check, from the user's words and the project's documents, never from the code.
 2. Check it against the project's real code with the first method the skill's order names that applies - a proof, a spec check, a bounded check - and a property test only when none of those applies, saying in your report why.

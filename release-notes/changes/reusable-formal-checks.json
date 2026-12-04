@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "reusable-formal-checks",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Formal verification can keep checks for later changes",
+      "body": "With Formal verification on, you can ask for a reusable check with instructions another crewmate can run. When covered code changes, the guidance calls for checking that the description still matches, rather than trusting an old passing result. Reports distinguish a code defect from an outdated description and say when a check could not run. The runbook still starts off.",
+      "noPicture": "This extends checking guidance without changing the existing Formal verification card layout.",
+      "noDocsSite": "The runbooks overview already describes the optional Formal verification package and its reports; reusable recipe and maintenance procedures are documented in docs/runbooks.md and the on-demand skill.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
