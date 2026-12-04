@@ -3,8 +3,9 @@
 This is the repository's acceptance fixture for the reusable Formal verification
 procedure, not another verification policy or a service. The shared policy remains
 `resources/runbooks/formal-verification/skills/formal-verification/SKILL.md`.
-The recipe is draft until its clean execution, real-code sensitivity and independent
-handoff have run. Execution receipts belong outside the repository.
+The recipe records its checked correspondence below. Changes to its covered code,
+tool pins or commands require maintenance before relying on the earlier result.
+Execution receipts belong outside the repository.
 
 ## Rule and method
 
@@ -55,8 +56,10 @@ in `docs/testing.md` and `docs/test-cohorts.md` decide placement and frequency: 
 specific deterministic test runs with ordinary unit tests, not a universal checker
 CI requirement. No production code is changed by this fixture.
 
-Correspondence inspected at `5b14f96e90746781a7d3db421157273b3a83c7f9`.
-Last fully checked matching commit: none yet (draft). An inspection is not a run.
+Last fully checked matching commit: `0a10a35e56627c77901adeadda8692bf242ab033`.
+Synchronization status: in sync. Clean execution, real-code sensitivity and an
+independent clean handoff cover that commit; the working patch at the check was empty.
+This metadata-only update names its checked parent, not an unexecuted later version.
 Before advancing that record, complete replay and real-code sensitivity at the
 actual commit and record any working patch identity. A metadata-only update may
 name its checked parent; the next maintenance compares that metadata delta too.
