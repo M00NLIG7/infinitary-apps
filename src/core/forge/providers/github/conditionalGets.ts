@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { githubFetch } from "./transport";
 
 /**
  * Conditional reads of GitHub's REST API (INF-2149, `docs/forge.md`,
@@ -27,7 +28,7 @@ type Kept = { etag: string; body: string; headers: [string, string][]; bytes: nu
 /** Headers a replayed answer never takes from the kept one or the 304: the body is already decoded. */
 const BODY_FRAMING = new Set(["content-length", "content-encoding", "transfer-encoding"]);
 
-export function conditionalGets(base: typeof fetch = fetch): typeof fetch {
+export function conditionalGets(base: typeof fetch = githubFetch): typeof fetch {
   const kept = new Map<string, Kept>();
   let total = 0;
   const forget = (key: string) => {

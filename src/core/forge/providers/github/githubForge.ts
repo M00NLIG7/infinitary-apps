@@ -48,6 +48,7 @@ import { failureOf } from "./failures";
 import { checksReadRecord } from "./recordChecks";
 import { GitHubReleaseUploads, githubUploadOrigin } from "./releaseUploads";
 import { REVIEW_QUERY, reviewOfAnswer } from "./reviews";
+import { githubFetch } from "./transport";
 import { GitHubWorkflows } from "./workflows";
 
 /**
@@ -209,7 +210,7 @@ export class GitHubForge implements Forge {
       upload: (route, file) => this.uploads.uploadRelease(route, file),
     };
     this.base = (options.apiBaseUrl ?? GITHUB_API_URL).replace(/\/+$/, "");
-    this.fetcher = options.fetch ?? fetch;
+    this.fetcher = options.fetch ?? githubFetch;
     const wire = {
       base: this.base,
       place: this.place,

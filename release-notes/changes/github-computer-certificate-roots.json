@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "github-computer-certificate-roots",
+      "kind": "fix",
+      "area": "projects",
+      "title": "GitHub connections use the certificates your computer trusts",
+      "body": "Sign in to GitHub through a company connection whose certificate your computer already trusts, without turning off certificate checks.",
+      "noPicture": "The change is in HTTPS certificate verification, with no changed screen or controls.",
+      "noDocsSite": "The existing GitHub sign-in steps are unchanged; this fixes the connection beneath them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

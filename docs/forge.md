@@ -255,7 +255,12 @@ The app's OAuth App lives on github.com alone and does not exist there, so such 
   The row reads "github.example.com" over "GitHub Enterprise · as mona · 2 actions".
 - **How GitLab fits**: a self-hosted GitLab is one more `ForgeServer` (kind `gitlab`, git user `oauth2`, its own `whoAmI`), one more binding for `gitlab`, and its kind in `forgeAuthRequired`'s list; the known hosts, the stamping, the key form, the store's `kind`/`gitUser`, the helper and the host-keyed waits are already its.
 - **On a computer that runs work**: the same key form signs that computer in to a GitHub Enterprise server with a key of its own ("A computer's own sign-in" below).
-- **Not yet**: a host whose certificate comes from a company's own authority is not trusted by the app's requests; a workflow artifact a server keeps on storage other than its own host or GitHub's is refused as an unsafe download; and only the captain's own words sign the first mate out of github.com, not another host.
+- **Certificate trust**: GitHub sign-in and project requests use Node's default roots together with the computer's trusted authorities through `providers/github/transport.ts` and `trustedRoots.ts`.
+  This includes github.com, GitHub Enterprise and the conditional-read wrapper used by the home.
+  Certificate-chain and hostname verification remain enabled; no process-wide trust setting changes.
+  The system list is cached by Node, so a newly installed authority requires an app restart; expired system roots are filtered when a connection is made.
+  OAuth request errors retain their original cause, including the TLS error, and a failed secure connection remains unavailable rather than proof that a sign-in was rejected.
+- **Not yet**: a workflow artifact a server keeps on storage other than its own host or GitHub's is refused as an unsafe download; and only the captain's own words sign the first mate out of github.com, not another host.
 
 ### An SSH host alias
 

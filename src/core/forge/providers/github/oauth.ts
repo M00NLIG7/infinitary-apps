@@ -1,6 +1,7 @@
 import { settingFrom } from "@shared/envSettings";
 import { GITHUB_ENTERPRISE, serverHostName } from "@shared/forges";
 import { fetchWithin } from "../../api";
+import { githubFetch } from "./transport";
 
 /**
  * The app's own GitHub sign-in (git integration PR 1.2, `docs/forge.md`):
@@ -86,8 +87,8 @@ export type DeviceFlowResult =
   | { outcome: "cancelled" };
 
 export class DeviceFlowError extends Error {
-  constructor(message: string) {
-    super(message);
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
     this.name = "DeviceFlowError";
   }
 }
@@ -103,7 +104,7 @@ async function postForm(
   path: string,
   form: Record<string, string>,
 ): Promise<Record<string, unknown>> {
-  const fetcher = options.fetch ?? fetch;
+  const fetcher = options.fetch ?? githubFetch;
   const base = (options.baseUrl ?? GITHUB_OAUTH_URL).replace(/\/+$/, "");
   let response: Response;
   let text: string;
@@ -119,7 +120,7 @@ async function postForm(
     text = await response.text();
   } catch (caught) {
     const message = caught instanceof Error ? caught.message : String(caught);
-    throw new DeviceFlowError(`could not reach GitHub: ${message}`);
+    throw new DeviceFlowError(`could not reach GitHub: ${message}`, { cause: caught });
   }
   let body: Record<string, unknown>;
   try {
@@ -296,7 +297,7 @@ export async function readGitHubUser(
   token: string,
   options: { apiBaseUrl: string; fetch?: typeof fetch },
 ): Promise<GitHubUserReading> {
-  const fetcher = options.fetch ?? fetch;
+  const fetcher = options.fetch ?? githubFetch;
   let response: Response;
   try {
     response = await fetchWithin(

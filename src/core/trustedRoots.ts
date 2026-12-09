@@ -4,8 +4,8 @@ import { getCACertificates } from "node:tls";
 /**
  * This computer's trusted certificate list, shared by every connection that
  * trusts what the computer trusts rather than Node's bundled list alone:
- * Claude's usage reporting, the usage report's collectors and Amazon
- * Bedrock. Nothing here changes a process-wide setting.
+ * Claude's usage reporting, the usage report's collectors, Amazon
+ * Bedrock and GitHub. Nothing here changes a process-wide setting.
  */
 
 /**
