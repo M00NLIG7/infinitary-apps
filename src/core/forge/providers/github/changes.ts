@@ -3,6 +3,7 @@ import { requestAbort } from "../../../session/requestLimit";
 import { fetchWithin } from "../../api";
 import { ForgeError } from "../../forge";
 import { githubGraphqlUrl } from "./githubForge";
+import { githubFetch } from "./transport";
 
 /**
  * The person's open pull requests across GitHub, newest first, with each
@@ -52,7 +53,7 @@ export async function readOpenChanges(options: {
   apiBaseUrl: string;
   fetch?: typeof fetch;
 }): Promise<ForgeChangeRow[]> {
-  const fetcher = options.fetch ?? fetch;
+  const fetcher = options.fetch ?? githubFetch;
   let response: Response;
   try {
     response = await fetchWithin(fetcher, 30_000, "GitHub", githubGraphqlUrl(options.apiBaseUrl), {

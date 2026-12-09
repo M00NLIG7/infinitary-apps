@@ -5,6 +5,7 @@ import { collectorTlsFixture } from "../../../../../tests/helpers/collectorTlsFi
 import { customApiCaFixture } from "../../../../../tests/helpers/customApiCaFixture";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { useSystemRootsForTests } from "../../../trustedRoots";
+import { readOpenChanges } from "./changes";
 import { conditionalGets } from "./conditionalGets";
 import { GitHubForge } from "./githubForge";
 import { createGitHubSignIn, DeviceFlowError } from "./oauth";
@@ -51,11 +52,29 @@ async function github(cached: boolean, cert = matching.serverCert, key = matchin
               }
             : request.url === "/user"
               ? { login: "local-user" }
-              : {
-                  access_token: "local-token",
-                  refresh_token: "local-refresh",
-                  expires_in: 28800,
-                },
+              : request.url === "/graphql"
+                ? {
+                    data: {
+                      viewer: {
+                        pullRequests: {
+                          nodes: [
+                            {
+                              number: 23,
+                              title: "Fix meter",
+                              url: "https://github.com/octo/meter/pull/23",
+                              isDraft: false,
+                              repository: { nameWithOwner: "octo/meter" },
+                            },
+                          ],
+                        },
+                      },
+                    },
+                  }
+                : {
+                    access_token: "local-token",
+                    refresh_token: "local-refresh",
+                    expires_in: 28800,
+                  },
         ),
       );
     });
@@ -71,6 +90,13 @@ async function github(cached: boolean, cert = matching.serverCert, key = matchin
   return {
     received,
     forge,
+    openChanges: () =>
+      readOpenChanges({
+        host: "github.com",
+        token: "local-token",
+        apiBaseUrl: base,
+        ...fetchOptions,
+      }),
     signIn: createGitHubSignIn({
       oauthBaseUrl: base,
       apiBaseUrl: base,
@@ -93,7 +119,7 @@ describe.each([false, true])(
   (cached) => {
     it("uses the computer's trusted authority for the complete device flow and refresh", async () => {
       useSystemRootsForTests(() => [matching.ca]);
-      const { signIn, forge, received } = await github(cached);
+      const { signIn, forge, openChanges, received } = await github(cached);
       const code = await signIn.start();
       expect(code.userCode).toBe("ABCD-EFGH");
       expect(await signIn.wait(code, new AbortController().signal)).toMatchObject({
@@ -112,12 +138,26 @@ describe.each([false, true])(
         status: 200,
         body: JSON.stringify({ login: "local-user" }),
       });
+      expect(await openChanges()).toEqual([
+        {
+          host: "github.com",
+          project: "octo/meter",
+          number: 23,
+          label: "#23",
+          title: "Fix meter",
+          url: "https://github.com/octo/meter/pull/23",
+          draft: false,
+          checks: "none",
+          updatedAt: null,
+        },
+      ]);
       expect(received).toEqual([
         "/login/device/code",
         "/login/oauth/access_token",
         "/user",
         "/login/oauth/access_token",
         "/user",
+        "/graphql",
       ]);
     });
 
@@ -125,7 +165,7 @@ describe.each([false, true])(
       it(`rejects ${condition} in sign-in and API operations without sending credentials`, async () => {
         const wrong = condition === "wrong-hostname";
         useSystemRootsForTests(() => (wrong ? [wrongHost.ca] : []));
-        const { signIn, forge, received } = await github(
+        const { signIn, forge, openChanges, received } = await github(
           cached,
           wrong ? wrongHost.leaf : matching.serverCert + matching.ca,
           wrong ? wrongHost.leafKey : matching.serverKey,
@@ -144,6 +184,7 @@ describe.each([false, true])(
         await expect(forge.api.call("GET", "/user")).rejects.toMatchObject({
           failure: "transient",
         });
+        await expect(openChanges()).rejects.toMatchObject({ failure: "transient" });
         expect(received).toEqual([]);
       });
     }
