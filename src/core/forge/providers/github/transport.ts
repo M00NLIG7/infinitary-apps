@@ -1,5 +1,4 @@
-// Node's fetch uses the Undici 7 dispatcher contract. The dependency alias
-// keeps this pin from changing the model SDK's optional Undici peer.
+// Node's fetch uses the Undici 7 dispatcher contract; Undici 8 rejects its handlers.
 import { Agent, buildConnector } from "undici-node";
 import { computerRoots } from "../../../trustedRoots";
 
