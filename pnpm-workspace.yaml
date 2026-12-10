@@ -39,11 +39,14 @@ allowBuilds:
   core-js: false
 minimumReleaseAge: 0
 # The @electron/osx-sign, @electron/universal, @vitest/runner, vitest,
-# playwright, electron-updater, @earendil-works/pi-ai and
+# playwright, electron-updater, @grpc/grpc-js, @earendil-works/pi-ai and
 # @earendil-works/pi-coding-agent patches, and the
 # load-clock hunks of the playwright-core one, are ours and stay across
 # upgrades; re-make them on an upgrade. The other patches carry one fix their package's next release
 # already has; drop it when the package is upgraded to that release.
+# - @grpc/grpc-js: omit IP literals from TLS SNI without changing certificate
+#   identity verification (docs/usage-report.md, "Sending"). Keep until an
+#   upgrade passes the IP/DNS trust matrix and mutual-TLS reporting contracts.
 # - @electron/osx-sign: ours, kept across upgrades (2.7.2 still checks every
 #   file at once). The signer's walk checks at most 64 of the bundle's files
 #   for binaries at once, instead of holding every file of the bundle open
@@ -109,6 +112,7 @@ patchedDependencies:
   '@earendil-works/pi-coding-agent@1.8.0': patches/@earendil-works__pi-coding-agent@1.8.0.patch
   '@electron/osx-sign@1.3.3': patches/@electron__osx-sign@1.3.3.patch
   '@electron/universal@2.0.3': patches/@electron__universal@2.0.3.patch
+  '@grpc/grpc-js@1.14.7': patches/@grpc__grpc-js@1.14.7.patch
   '@vitest/runner@4.1.12': patches/@vitest__runner@4.1.12.patch
   '@vitest/spy@4.1.12': patches/@vitest__spy@4.1.12.patch
   electron-updater@6.8.9: patches/electron-updater@6.8.9.patch

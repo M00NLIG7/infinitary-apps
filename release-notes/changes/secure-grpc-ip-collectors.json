@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "secure-grpc-ip-collectors",
+      "kind": "fix",
+      "title": "Secure usage reporting to an IP address",
+      "body": "Usage reports can reach a secure collector addressed by its IP address while still checking its certificate.",
+      "area": "subscriptions",
+      "noPicture": "This fixes secure transport to a collector without changing an app view.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

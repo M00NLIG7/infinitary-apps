@@ -13,7 +13,7 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openInMemoryDatabase } from "../storage/db";
 import { homeUsage } from "../storage/homeUsage";
-import { useSystemRootsForTests } from "../trustedRoots";
+import { useSystemRootsForTests as setSystemRootsForTests } from "../trustedRoots";
 import type { CompanyHosts } from "./companyDestination";
 import { USAGE_CONNECTION_FILE, usageConnection } from "./usageConnection";
 
@@ -31,7 +31,7 @@ import { USAGE_CONNECTION_FILE, usageConnection } from "./usageConnection";
 const standIns: GrpcStandIn[] = [];
 afterEach(async () => {
   vi.restoreAllMocks();
-  useSystemRootsForTests();
+  setSystemRootsForTests();
   await Promise.all(standIns.splice(0).map((standIn) => standIn.close()));
 });
 
@@ -372,7 +372,7 @@ describe("the reporting connection over OTLP/gRPC", () => {
 
   it("reaches a secure collector the computer's trusted list vouches for, and names one it does not as not secure", async () => {
     const standIn = await collector({ tls: { cert: tls.serverCert, key: tls.serverKey } });
-    useSystemRootsForTests(() => [tls.ca]);
+    setSystemRootsForTests(() => [tls.ca]);
     const trusted = setup();
     await trusted.connection.save({
       endpoint: standIn.origin,
@@ -385,7 +385,7 @@ describe("the reporting connection over OTLP/gRPC", () => {
     expect(trusted.connection.refusal()).toBeUndefined();
 
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    useSystemRootsForTests(() => []);
+    setSystemRootsForTests(() => []);
     const untrusted = setup();
     await untrusted.connection.save({
       endpoint: standIn.origin,
@@ -407,7 +407,7 @@ describe("the reporting connection over OTLP/gRPC", () => {
       "collector.example.test",
     );
     const standIn = await collector({ tls: { cert: named.serverCert, key: named.serverKey } });
-    useSystemRootsForTests(() => [named.ca]);
+    setSystemRootsForTests(() => [named.ca]);
     const ready = setup({ resolve: async () => ["127.0.0.1"] });
     const port = new URL(standIn.origin).port;
     await ready.connection.save({
@@ -421,6 +421,54 @@ describe("the reporting connection over OTLP/gRPC", () => {
     for (const call of standIn.received)
       expect(call.authority).toBe(`collector.example.test:${port}`);
     expect(ready.connection.refusal()).toBeUndefined();
+  });
+
+  it("requires trusted and matching certificates for both IP and DNS collector identities", async () => {
+    // The secure-gRPC repair must omit IP SNI without relaxing either trust or identity checks.
+    const named = collectorTlsFixture(
+      scratchDir("infinitary-usage-grpc-identity-matrix-"),
+      "collector.example.test",
+    );
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    for (const target of ["ip", "dns"] as const) {
+      for (const trusted of [false, true]) {
+        for (const matching of [false, true]) {
+          const certificate = target === "dns" || !matching ? named : tls;
+          const standIn = await collector({
+            tls: { cert: certificate.serverCert, key: certificate.serverKey },
+          });
+          setSystemRootsForTests(() => (trusted ? [certificate.ca] : []));
+          const ready = setup({ resolve: async () => ["127.0.0.1"] });
+          const endpoint =
+            target === "ip"
+              ? standIn.origin
+              : `https://${matching ? "collector.example.test" : "other.example.test"}:${new URL(standIn.origin).port}`;
+          await ready.connection.save({
+            endpoint,
+            format: "standard",
+            protocol: "grpc",
+            headers: [],
+          });
+          await reportAndSend(ready);
+          const accepted = trusted && matching;
+          expect({ target, trusted, matching, calls: standIn.calls }).toEqual({
+            target,
+            trusted,
+            matching,
+            calls: accepted ? 2 : 0,
+          });
+          expect(ready.connection.refusal()).toBe(accepted ? undefined : "secure-connection");
+          if (accepted) {
+            expect(standIn.received.map((call) => call.signal).sort()).toEqual([
+              "metrics",
+              "traces",
+            ]);
+            for (const call of standIn.received)
+              expect(call.authority).toBe(new URL(endpoint).host);
+          }
+        }
+      }
+    }
   });
 
   it("sends nothing to a host the company setup already sends every model's work to", async () => {

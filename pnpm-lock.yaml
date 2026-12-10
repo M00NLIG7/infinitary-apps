@@ -23,6 +23,7 @@ patchedDependencies:
   '@earendil-works/pi-coding-agent@1.8.0': 451875a822b900565e65956e98bc2789a8e6f556bb89ac8bb360082bfbb286d6
   '@electron/osx-sign@1.3.3': 6d13ff15dfb5b11c361a9c1576d03d8c64d5b81afeb2a681a134c58415e31bba
   '@electron/universal@2.0.3': e6c257cc3ea861b496e1101eea127c87ee7602fd26701d2cfdc7ef4369ccacef
+  '@grpc/grpc-js@1.14.7': 3fcb8b612ba83ae61dac831f826946418c117a1392bd9fc054552e0d7b005fcf
   '@vitest/runner@4.1.12': ff8f68e38e62ae9f12ef611db5d01e6ce3a4acc76ba67845768b1ee42e370cd1
   '@vitest/spy@4.1.12': 984b94963d76820fc2d6bf6bcfb05cab976a59aa47bc1b44a90867c8b7cb0688
   electron-updater@6.8.9: db243dcd24bacaa90e5193bf12c04711afd2e5af0269e86a1d766c4864aaae19
@@ -52,7 +53,7 @@ importers:
         version: 1.8.0(patch_hash=451875a822b900565e65956e98bc2789a8e6f556bb89ac8bb360082bfbb286d6)(@modelcontextprotocol/sdk@1.32.0(zod@4.6.6))(@smithy/signature-v4@5.7.3)(google-auth-library@10.9.1)(ws@8.23.0)(zod@4.6.6)
       '@grpc/grpc-js':
         specifier: 1.14.7
-        version: 1.14.7
+        version: 1.14.7(patch_hash=3fcb8b612ba83ae61dac831f826946418c117a1392bd9fc054552e0d7b005fcf)
       '@modelcontextprotocol/client':
         specifier: 2.3.1
         version: 2.3.1
@@ -5169,7 +5170,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@grpc/grpc-js@1.14.7':
+  '@grpc/grpc-js@1.14.7(patch_hash=3fcb8b612ba83ae61dac831f826946418c117a1392bd9fc054552e0d7b005fcf)':
     dependencies:
       '@grpc/proto-loader': 0.8.1
       '@js-sdsl/ordered-map': 4.4.2
